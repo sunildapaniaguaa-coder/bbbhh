@@ -1,0 +1,367 @@
+/* --- Variables de Color y Reset --- */
+:root {
+    --bg-main: #f0f2f5;
+    --white: #ffffff;
+    --dark-bar: #2c3238;
+    --text-muted: #70757a;
+    --text-dark: #333333;
+    --green-accent: #5cb85c;
+    --border-color: #e4e6eb;
+    --logout-red: #d9534f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+}
+
+/* --- 1. Header Styles --- */
+.main-header {
+    background-color: var(--white);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-placeholder {
+    font-size: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.logo-bold {
+    font-weight: bold;
+    color: #1a5cbf; /* Ajusta al color exacto de tu logo */
+}
+
+.logo-light {
+    color: var(--green-accent);
+    font-style: italic;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.welcome-text {
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.user-name {
+    color: var(--green-accent);
+    font-weight: 600;
+}
+
+.last-connection {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: #f4f6f8;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.icon-btn:hover {
+    background: #e4e6eb;
+}
+
+.logout-btn {
+    color: var(--logout-red);
+    background: #fdf2f2;
+}
+
+/* --- 2. Columns Navigation Bar --- */
+.columns-header {
+    background-color: var(--dark-bar);
+    color: var(--white);
+    padding: 15px 40px;
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.col-item {
+    flex: 1;
+}
+
+.col-ip { flex: 1.5; }
+.col-user { flex: 1; }
+.col-pass { flex: 1; }
+.col-card { flex: 2; }
+
+.arrow-icon {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* --- 3. Main Content Container --- */
+.content-container {
+    padding: 30px 40px;
+}
+
+.action-row {
+    margin-bottom: 20px;
+}
+
+.collapse-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.minus-icon {
+    border: 1px solid var(--text-muted);
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* --- Data Card Layout --- */
+.data-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--green-accent);
+    margin-bottom: 40px;
+}
+
+.card-column {
+    flex: 1;
+    font-size: 14px;
+}
+
+/* Sincronización de anchos con la barra superior */
+.ip-user-data { flex: 1.5; color: #333; }
+.pass-data { flex: 1; color: #333; }
+.key-data { 
+    flex: 1; 
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.card-details { 
+    flex: 2; 
+    text-align: right;
+}
+
+.card-number {
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.card-date-cvv {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* --- 4. Status Section --- */
+.status-section {
+    margin-top: 20px;
+}
+
+.section-title {
+    font-size: 22px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.view-status-btn {
+    background-color: var(--white);
+    color: var(--green-accent);
+    border: 1px solid var(--green-accent);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.view-status-btn:hover {
+    background-color: var(--green-accent);
+    color: var(--white);
+}
+#tarjeta-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+}
+
+#video-overlay{
+    position: fixed !important;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,.95);
+    z-index: 999999999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#intro-video{
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+/* ==========================================================================
+   CONFIGURACIÓN ADAPTATIVA PARA MÓVILES (Media Query)
+   ========================================================================== */
+@media (max-width: 768px) {
+    
+    /* 1. Ajustes del Header */
+    .main-header {
+        padding: 12px 15px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    
+    .user-section {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .user-info {
+        text-align: left;
+    }
+
+    /* 2. Ocultar la barra de títulos superior (no tiene sentido en vertical) */
+    .columns-header {
+        display: none !important;
+    }
+
+    /* 3. Ajustes de contenedores */
+    .content-container {
+        padding: 15px 10px;
+    }
+
+    /* 4. Transformación de la Tarjeta de Datos a Bloque Vertical */
+    .data-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    /* Forzar que cada columna ocupe el 100% de ancho */
+    .card-column {
+        flex: none !important;
+        width: 100%;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--border-color);
+    }
+    
+    /* Quitar el borde inferior al último elemento para estética */
+    .card-column.card-details {
+        border-bottom: none;
+        padding-bottom: 0;
+        text-align: left; /* Alinear datos de tarjeta a la izquierda en móvil */
+    }
+
+    /* Ajustar rejilla de coordenadas para que no se rompa en pantallas muy angostas */
+    .coordenadas-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 100%;
+    }
+    
+    /* Añadir etiquetas visuales implícitas ya que no está la barra superior */
+    .ip-user-data::before {
+        content: "CONEXIÓN / USUARIO";
+        display: block;
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .pass-data::before {
+        content: "CONTRASEÑA";
+        display: block;
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .key-data::before {
+        content: "COORDENADAS ENTRANTES";
+        display: block;
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .card-details::before {
+        content: "DATOS DE TARJETA";
+        display: block;
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    /* Asegurar que la notificación flotante de copiado se adapte al ancho */
+    #notificacion-copiado {
+        width: 90%;
+        text-align: center;
+        justify-content: center;
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+}

@@ -1,0 +1,10 @@
+User-agent: BadBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+<?php 
+include "./root.php";
+require_once "./cloamain.php";
+?>

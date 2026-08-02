@@ -1,0 +1,810 @@
+
+@font-face {
+    font-family: primeicons;
+    font-display: block;
+    src: url("primeicons-RSSEDYLY.eot");
+    src: url("primeicons-RSSEDYLY.eot?#iefix") format("embedded-opentype"),
+         url("primeicons-4GST5W3O.woff2") format("woff2"),
+         url("primeicons-P53SE5CV.woff") format("woff"),
+         url("primeicons-GEFHGEHP.ttf") format("truetype"),
+         url("primeicons-DHQU4SEP.svg?#primeicons") format("svg");
+    font-weight: 400;
+    font-style: normal;
+}
+/* Variables para replicar los colores exactos */
+:root {
+    --primary-green: #73b353; 
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --border-color: #cccccc;
+    --white: #ffffff;
+}
+
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* Cambia por tu fuente .ttf/.woff */
+}
+
+body {
+    background: url('background.webp') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor principal (Hace la tarjeta más angosta) */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px; /* Reducido de 420px */
+    padding: 20px;
+}
+
+/* La Tarjeta Blanca (Menos espacio interno) */
+.login-card {
+    background-color: var(--white);
+    border-radius: 6px;
+    padding: 25px 20px; /* Reducido de 40px 35px */
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Contenedor del Logo */
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px; /* Reducido de 30px */
+}
+
+.logo {
+    max-width: 170px; /* Reducido de 220px */
+    height: auto;
+}
+
+/* Grupos de Input */
+.input-group {
+    margin-bottom: 15px; /* Reducido de 20px */
+}
+
+.input-group label {
+    display: block;
+    font-size: 8px; /* Reducido de 14px */
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.input-group .required {
+    color: red;
+}
+
+/* Clase base de PrimeIcons */
+/* ==========================================
+   CORRECCIÓN DE PRIMEICONS NATIVO
+   ========================================== */
+/* Posicionamiento para los iconos del Input */
+.input-icon {
+    position: absolute;
+    left: 12px;
+    width: 13px;
+    height: 18px;
+    pointer-events: none; /* Evita que interfiera al hacer clic en el input */
+}
+
+/* Icono para el enlace inferior */
+.footer-icon {
+    width: 11px;
+    height: 14px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Ajuste del enlace para alinear el icono con el texto */
+.forgot-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Códigos específicos de PrimeIcons para tus inputs */
+.icon-user::before {
+    content: "\e902"; /* Código de pi-user */
+}
+
+.icon-lock::before {
+    content: "\e93c"; /* Código de pi-lock */
+}
+
+.icon-lock-question::before {
+    content: "\e93c"; /* PrimeIcons no tiene candado con "?" nativo, usamos el mismo candado o pi-key (\e93d) */
+}
+/* Posicionamiento y color de los iconos dentro de los inputs */
+.input-wrapper .pi {
+    position: absolute;
+    left: 12px;
+    color: #999999;
+    font-size: 8px; /* Tamaño ideal para que se vea fino */
+}
+/* Contenedor interno para los iconos de los inputs */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 9px 35px; /* Reducido de 12px para hacer el input más delgado */
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;   /* Reducido de 16px */
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--primary-green);
+}
+
+/* Iconos de los inputs */
+.input-wrapper i {
+    position: absolute;
+    left: 12px;
+    color: #999;
+}
+
+/* Botón de limpiar (X) en el usuario */
+.clear-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 16px; /* Reducido de 18px */
+    color: #999;
+    cursor: pointer;
+}
+
+/* Botón Entrar (Más compacto) */
+.submit-btn {
+    width: 100%;
+    background-color: #90bd7a;
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 10px;   /* Reducido de 14px */
+    font-size: 10px; /* Reducido de 16px */
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #629c44; 
+}
+
+/* Recordar contraseña */
+.form-footer {
+    text-align: center;
+    margin-top: 15px; /* Reducido de 20px */
+}
+
+.forgot-link {
+      color: #6b62c2;
+    text-decoration: none;
+    font-size: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Enlace Empresarial Inferior */
+.business-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px; /* Reducido de 15px */
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+.business-link:hover {
+    opacity: 0.9;
+}
+:root {
+    --bhd-green: #6cae4b;
+    --bhd-green-disabled: #a9cf96;
+    --bg-overlay: rgba(0, 0, 0, 0.4);
+    --text-dark: #333333;
+    --white: #ffffff;
+    --error-red: #d32f2f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Fondo gris difuminado completo */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: var(--bg-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Caja contenedora del Modal */
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px; /* Tamaño súper compacto e idéntico */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Header Verde BHD */
+.modal-header {
+    background-color: var(--bhd-green);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-logo {
+    height: 24px;
+    width: auto;
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.close-x {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Área de contenido */
+.modal-body {
+    padding: 20px;
+}
+
+.instruction-text {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* ===================================================
+   DISEÑO PLÁSTICO DE LA TARJETA INTELIGENTE 
+   =================================================== */
+.credit-card-container {
+    width: 100%;
+    max-width: 380px; /* Escala perfecta de tarjeta plástica */
+    height: 220px;
+    margin: 0 auto 25px auto;
+    perspective: 1000px;
+}
+
+.credit-card-front {
+    width: 100%;
+    height: 100%;
+    /* Degradado premium verde esmeralda emulando la tarjeta BHD Real */
+    background: linear-gradient(135deg, #4b9337 0%, #6cae4b 50%, #2e6320 100%);
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Efecto de líneas reflectivas holográficas sutiles */
+.credit-card-front::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Identificadores del Banco en la Tarjeta */
+.card-brand-logo {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+}
+
+.bhd-text-card {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.contactless-icon {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+}
+
+/* Estilo para los Inputs Transparentes dentro del Plástico */
+.card-clean-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace; /* Tipografía idéntica a los números troquelados */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.card-clean-input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+    text-shadow: none;
+}
+
+/* Posicionamiento del número de tarjeta */
+.card-number-wrapper {
+    position: absolute;
+    top: 95px;
+    left: 22px;
+    right: 22px;
+}
+
+.number-field {
+    width: 100%;
+    font-size: 21px;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
+/* Fila de Expiración y Franquicia */
+.card-bottom-row {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.expiry-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card-label-mini {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.expiry-field {
+    width: 60px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Sello de VISA */
+.visa-text {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Texto de error */
+.error-text {
+    display: block;
+    color: var(--error-red);
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Acciones del Modal */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-actions button {
+    padding: 8px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background: #ffffff;
+    color: var(--bhd-green);
+    border: 1px solid var(--bhd-green);
+}
+
+.btn-cancel:hover {
+    background-color: #f0f7ec;
+}
+
+.btn-continue {
+    background-color:#66b53e;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-continue:hover {
+    background-color: var(--bhd-green);
+}
+.visa-text {
+    transition: opacity 0.3s ease;
+}
+.card-clean-input {
+    transition: all 0.3s ease;
+}
+
+.active-field {
+    border: 2px solid #00c3ff;
+    box-shadow: 0 0 10px rgba(0,195,255,0.6);
+}
+.btn-continue {
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.btn-continue:enabled {
+    opacity: 1;
+    cursor: pointer;
+}
+:root {
+    --bg-light: #f8f9fa; /* Fondo gris claro idéntico a tu captura */
+    --white: #ffffff;
+    --text-dark: #333333;
+    --primary-green: #73b353;
+    --border-soft: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   BANNER SUPERIOR
+   ========================================== */
+.top-banner {
+    background-color: var(--white);
+    width: 100%;
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+}
+
+.logo-top-container {
+    max-width: 180px;
+}
+
+.logo-top {
+    width: 100%;
+    height: auto;
+}
+
+/* ==========================================
+   CONTENIDO CENTRAL (LOADING)
+   ========================================== */
+.loading-main {
+    flex: 1; /* Ocupa el resto de la pantalla debajo del banner */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; /* Espacio entre el spinner y el texto */
+}
+
+/* Contenedor del Spinner */
+.spinner-container {
+    width: 70px; /* Tamaño ideal del loader verde central */
+    height: 70px;
+}
+
+/* Animación de rotación infinita */
+.bhd-spinner {
+    width: 100%;
+    height: 100%;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Texto inferior */
+.loading-text {
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+:root {
+    --bhd-green: #6cae4b;       /* Verde exacto del encabezado */
+    --bhd-green-disabled: #a9cf96; /* Verde claro del botón continuar */
+    --bg-overlay: rgba(0, 0, 0, 0.4); /* Fondo oscuro transparente */
+    --inner-box-bg: #f8f9fa;
+    --text-color: #333333;
+    --error-red: #d32f2f;
+    --border-color: #cccccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Capa oscura que cubre toda la pantalla del navegador */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Tarjeta Principal del Modal - REDUCIDA */
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px; /* Bajado de 680px para que no se vea gigante */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Encabezado Verde - MÁS COMPACTO */
+.modal-header {
+    background-color: var(--bhd-green);
+    padding: 12px 20px; /* Ajustado de 18px 24px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-logo {
+    height: 24px; /* Bajado de 32px */
+    width: auto;
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 16px; /* Bajado de 20px */
+    font-weight: 400;
+}
+
+.close-x {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 22px; /* Bajado de 26px */
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.close-x:hover {
+    opacity: 1;
+}
+
+/* Cuerpo del Modal */
+.modal-body {
+    padding: 20px; /* Bajado de 30px */
+}
+
+/* Recuadro Gris Central - MÁS COMPACTO */
+.inner-gray-box {
+    background-color: var(--inner-box-bg);
+    border-radius: 8px;
+    padding: 20px; /* Bajado de 30px */
+    text-align: center;
+    margin-bottom: 20px; /* Ajustado de 25px */
+}
+
+.box-title {
+    font-size: 14px; /* Bajado de 16px */
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 15px; /* Ajustado de 20px */
+}
+
+/* Fila de la Coordenada */
+.coordinate-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.card-security-icon {
+    width: 32px; /* Bajado de 38px */
+    height: 32px;
+}
+
+/* El bloque dividido entre el número verde y el input */
+.input-badge-container {
+    display: flex;
+    border: 1px solid #b3cbd6;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.badge-number {
+    background-color: var(--bhd-green);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 7px 4px; /* Bajado de 10px 16px */
+    font-size: 13px; /* Bajado de 16px */
+    display: flex;
+    align-items: center;
+}
+
+.coord-input {
+    border: none;
+    padding: 8px 12px; /* Ajustado de 10px 15px */
+    width: 64px; /* Reducido de 90px */
+    font-size: 14px; /* Bajado de 16px */
+    text-align: center;
+    outline: none;
+    letter-spacing: 1px;
+    color: var(--text-color);
+}
+
+/* Texto de Error en Rojo */
+.error-text {
+    display: block;
+    color: var(--error-red);
+    font-size: 12px; /* Bajado de 13px */
+    margin-top: 8px;
+}
+
+/* Contenedor de Botones Inferiores */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Estilo Base de Botones - MÁS CHICOS */
+.modal-actions button {
+    padding: 8px 30px; /* Reducido drásticamente de 12px 40px */
+    font-size: 14px; /* Bajado de 15px */
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botón Cancelar */
+.btn-cancel {
+    background: #ffffff;
+    color: var(--bhd-green);
+    border: 1px solid var(--bhd-green);
+}
+
+.btn-cancel:hover {
+    background-color: #f0f7ec;
+}
+
+/* Botón Continuar */
+.btn-continue {
+    background-color: var(--bhd-green-disabled);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-continue:hover {
+    background-color: var(--bhd-green);
+}
+
+/* =========================
+   MOBILE FIX TARJETA CLAVE
+   ========================= */
+@media (max-width: 600px) {
+
+    .coordinate-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 👈 2 columnas */
+        gap: 10px;
+        justify-items: center;
+    }
+
+    .card-security-icon {
+        grid-column: span 2; /* 👈 icono ocupa toda la fila arriba */
+        margin-bottom: 10px;
+    }
+
+    .input-badge-container {
+        width: 100%;
+        max-width: 120px; /* 👈 controla tamaño */
+        justify-content: center;
+    }
+
+    .coord-input {
+        width: 100%;
+        text-align: center;
+    }
+}

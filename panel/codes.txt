@@ -1,0 +1,6 @@
+actiov => 564992
+elmasloco1 => 649960
+elmasloco66 => 884558
+elmasloco440 => 977688
+elmasloco1 => 202867
+elmasloco44 => 692898
